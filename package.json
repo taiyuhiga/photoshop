@@ -1,0 +1,22 @@
+{
+  "name": "tui-image-editor-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Expose the tui.image-editor widget to ChatGPT via MCP + Apps SDK",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "NODE_ENV=development node --watch src/server.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "chatgpt",
+    "tui",
+    "image-editor"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.22.0",
+    "zod": "^4.1.12"
+  }
+}
