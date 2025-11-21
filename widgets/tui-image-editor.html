@@ -363,6 +363,12 @@
             globals?.toolOutput?.imageUrl ||
             globals?.widgetState?.imageUrl;
           if (url) {
+            // ChatGPTの /mnt/data/ パスは直接アクセスできないため、手動アップロードを案内
+            if (url.startsWith('/mnt/data/') || url.startsWith('file://')) {
+              logStatus('⚠️ ローカルファイルパスが指定されました。「ローカル画像」ボタンから手動でアップロードしてください。');
+              initialImageLoaded = true;
+              return;
+            }
             urlInput.value = url;
             loadImageFromUrl(url);
             initialImageLoaded = true;
